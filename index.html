@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPNS Opportunity Tracker 2026</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172338;--muted:#69778c;--line:#e4eaf2;--blue:#1769aa;--blue2:#eaf4fc;--green:#147d55;--greenbg:#e8f7ef;--red:#b93838;--redbg:#fff0f0;--amber:#946200;--amberbg:#fff7df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102d50,#1769aa);color:white;padding:28px max(22px,calc((100vw - 1180px)/2)) 30px}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.8;font-weight:700}h1{margin:7px 0;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#d8e9f8;max-width:720px}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.notice{background:#fff8e8;border:1px solid #f0dca9;color:#684d12;padding:13px 16px;border-radius:12px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 3px 12px #20355008}
+.stat small{color:var(--muted)}.num{font-size:29px;font-weight:800;margin-top:3px}.section{margin:24px 0 12px;display:flex;align-items:end;justify-content:space-between;gap:12px}.section h2{font-size:20px;margin:0}.section p{color:var(--muted);margin:3px 0 0;font-size:13px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.controls input,.controls select,button,input,select,textarea{font:inherit}
+input,select,textarea{border:1px solid #d5deea;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink)}.controls input{flex:1;min-width:220px}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 14px;font-weight:700;cursor:pointer}button.secondary{background:#edf3f9;color:#29415d;border:1px solid #d9e3ef}button.danger{background:#fff0f0;color:#a32e2e}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff}table{border-collapse:collapse;width:100%;min-width:780px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f7f9fc;color:#56657a;font-size:12px;text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}
+.tag{display:inline-block;border-radius:30px;padding:3px 9px;font-size:12px;font-weight:750;white-space:nowrap}.match{background:var(--greenbg);color:var(--green)}.no{background:var(--redbg);color:var(--red)}.check{background:var(--amberbg);color:var(--amber)}.muted{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rule{padding:10px 0;border-bottom:1px solid var(--line)}.rule:last-child{border:0}
+details summary{cursor:pointer;font-weight:700}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}.formgrid .wide{grid-column:1/-1}
+footer{max-width:1180px;margin:30px auto;padding:0 18px 35px;color:var(--muted);font-size:12px}
+@media(max-width:750px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.section{align-items:start;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="kicker">Personal recruitment intelligence</div><h1>CPNS Opportunity Tracker <span style="color:#9bd4ff">2026</span></h1><p>Pemantauan formasi untuk kualifikasi D-IV Akuntansi Manajerial — dengan filter pendidikan yang ketat, sumber resmi, kuota, dan lokasi penempatan.</p></header>
+<main>
+<div class="notice"><b>Status data:</b> Dashboard awal / riset belum lengkap. Daftar 24 instansi mengikuti gambar Lampiran Surat Dinas BKN Nomor 7758/B-KS.04.01/SD/K/2026 tanggal 24 November 2026 yang diberikan pengguna. Entri formasi di bawah bukan daftar final dan wajib diverifikasi pada lampiran resmi instansi.</div>
+<div class="stats">
+ <div class="stat"><small>Target instansi</small><div class="num" id="instCount">24</div></div>
+ <div class="stat"><small>Kandidat cocok tercatat</small><div class="num" id="matchCount">0</div></div>
+ <div class="stat"><small>Perlu konfirmasi</small><div class="num" id="reviewCount">0</div></div>
+ <div class="stat"><small>IPK pengguna</small><div class="num">3,93</div></div>
+</div>
+<div class="section"><div><h2>Database peluang formasi</h2><p>Gunakan pencarian dan filter untuk meninjau hasil penyaringan.</p></div><button onclick="exportCSV()">Unduh CSV</button></div>
+<div class="controls">
+ <input id="q" placeholder="Cari instansi, jabatan, kualifikasi, lokasi..." oninput="render()">
+ <select id="status" onchange="render()"><option value="">Semua status</option><option value="Cocok">Cocok</option><option value="Tidak cocok">Tidak cocok</option><option value="Perlu konfirmasi">Perlu konfirmasi</option><option value="Belum diperiksa">Belum diperiksa</option></select>
+ <select id="agency" onchange="render()"><option value="">Semua instansi</option></select>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Instansi / Jabatan</th><th>Kualifikasi pendidikan tertulis</th><th>Kuota</th><th>Lokasi</th><th>Status</th><th>Sumber / catatan</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="section"><div><h2>Daftar 24 instansi target</h2><p>Status menunjukkan kemajuan pemeriksaan, bukan status pembukaan lowongan terverifikasi.</p></div></div>
+<div class="panel"><div id="agencyList" class="grid2"></div></div>
+<div class="section"><div><h2>Kriteria pencocokan pendidikan</h2><p>Aturan yang diminta pengguna berdasarkan pengalaman seleksi 2024.</p></div></div>
+<div class="panel">
+ <div class="rule"><span class="tag match">Masuk kandidat</span> D-IV Akuntansi (tertulis persis, tanpa spesialisasi tambahan).</div>
+ <div class="rule"><span class="tag no">Dikeluarkan</span> D-IV Akuntansi Sektor Publik, Akuntansi Manajemen, Akuntansi Keuangan, Akuntansi Perpajakan, Akuntansi Bisnis, dan spesialisasi lain.</div>
+ <div class="rule"><span class="tag check">Perlu konfirmasi</span> Rumusan pendidikan ambigu, gabungan jurusan, atau ketentuan yang belum jelas menerima prodi D-IV Akuntansi Manajerial.</div>
+ <p class="muted">Aturan ini adalah filter kerja berdasarkan pengalaman pengguna, bukan penetapan kesetaraan resmi oleh BKN/instansi. Keputusan akhir mengikuti pengumuman dan verifikasi instansi.</p>
+</div>
+<div class="section"><div><h2>Catat pembaruan formasi</h2><p>Tambahkan hasil riset baru. Data yang disimpan di browser ini dapat diekspor sebagai CSV.</p></div></div>
+<div class="panel">
+ <form id="addForm" class="formgrid">
+  <label>Instansi<input name="agency" required list="agencyOptions" placeholder="Nama instansi"></label>
+  <label>Jabatan<input name="role" required placeholder="Nama jabatan"></label>
+  <label>Kualifikasi tertulis<input name="qualification" required placeholder="Contoh: D-IV Akuntansi"></label>
+  <label>Kuota<input name="quota" placeholder="Jumlah / belum diketahui"></label>
+  <label>Lokasi penempatan<input name="location" placeholder="Nasional / provinsi / unit"></label>
+  <label>Status<select name="status"><option>Cocok</option><option>Tidak cocok</option><option>Perlu konfirmasi</option><option>Belum diperiksa</option></select></label>
+  <label class="wide">URL sumber resmi<input name="source" type="url" placeholder="https://..."></label>
+  <label class="wide">Catatan<textarea name="notes" rows="2" placeholder="Halaman lampiran, syarat khusus, tanggal pemeriksaan..."></textarea></label>
+  <div class="wide"><button type="submit">Simpan entri</button> <button type="button" class="secondary" onclick="resetData()">Reset data lokal ke data awal</button></div>
+ </form>
+ <datalist id="agencyOptions"></datalist>
+</div>
+</main>
+<footer>CPNS Opportunity Tracker 2026 • Data lokal pada browser • Versi awal 1.0. Jangan menganggap status “cocok” sebagai jaminan lolos administrasi. Selalu buka sumber resmi dan simpan salinan pengumuman.</footer>
+<script>
+const agencies=[
+"Kementerian Pendidikan Tinggi, Sains, dan Teknologi","Kementerian Pendidikan Dasar dan Menengah","Kementerian Kesehatan","Kementerian Agama","Kementerian Kehutanan","Badan Pengawasan Keuangan dan Pembangunan","Kementerian Koperasi","Badan Gizi Nasional","Mahkamah Agung","Kementerian Pemuda dan Olahraga","Kejaksaan Agung","Badan Pusat Statistik","Badan Pemeriksa Keuangan","Kementerian Kelautan dan Perikanan","Kementerian Hukum","Kementerian Imigrasi dan Pemasyarakatan","Kementerian Hak Asasi Manusia","Badan Intelijen Negara","Kementerian Kependudukan dan Pembangunan Keluarga","Kementerian Luar Negeri","Kementerian Keuangan","Kementerian Pertanian","Badan Siber dan Sandi Negara","Kepolisian Negara Republik Indonesia"];
+const initial=[
+{agency:"Badan Pengawasan Keuangan dan Pembangunan",role:"Auditor Ahli Pertama – Rumpun Akuntansi",qualification:"D-IV Akuntansi (tercantum dalam ringkasan lampiran yang dibahas)",quota:"1.050*",location:"Perlu cek rincian unit penempatan",status:"Perlu konfirmasi",source:"",notes:"Ringkasan awal percakapan; wajib cocokkan ulang dengan lampiran resmi lengkap. Jangan anggap final."},
+{agency:"Badan Pengawasan Keuangan dan Pembangunan",role:"Analis Anggaran Ahli Pertama",qualification:"D-IV Akuntansi (tercantum dalam ringkasan lampiran yang dibahas)",quota:"5*",location:"Perlu cek rincian unit penempatan",status:"Perlu konfirmasi",source:"",notes:"Ringkasan awal percakapan; wajib cocokkan ulang dengan lampiran resmi lengkap. Jangan anggap final."},
+{agency:"Badan Pengawasan Keuangan dan Pembangunan",role:"Auditor Ahli Pertama – Rumpun Manajemen",qualification:"Rumpun Manajemen",quota:"150*",location:"—",status:"Tidak cocok",source:"",notes:"Bukan kualifikasi D-IV Akuntansi generik berdasarkan ringkasan sebelumnya."},
+{agency:"Kementerian Hukum",role:"Penelaah Teknis Kebijakan",qualification:"D-IV Akuntansi Sektor Publik / S-1 Akuntansi (ringkasan sebelumnya)",quota:"83*",location:"—",status:"Tidak cocok",source:"",notes:"D-IV spesifik Sektor Publik tidak sesuai filter pengguna."},
+{agency:"Kementerian Hak Asasi Manusia",role:"Auditor Ahli Pertama",qualification:"S-1 Akuntansi dan kualifikasi lain (ringkasan sebelumnya)",quota:"30*",location:"—",status:"Tidak cocok",source:"",notes:"Kualifikasi S-1 bukan D-IV Akuntansi generik."}
+];
+const key="cpnsTracker2026Data";
+let data=JSON.parse(localStorage.getItem(key)||"null")||initial;
+function save(){localStorage.setItem(key,JSON.stringify(data));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function tag(s){let c=s==="Cocok"?"match":s==="Tidak cocok"?"no":s==="Perlu konfirmasi"?"check":"check";return `<span class="tag ${c}">${esc(s)}</span>`}
+function render(){
+ const q=document.getElementById("q").value.toLowerCase(), st=document.getElementById("status").value, ag=document.getElementById("agency").value;
+ const filtered=data.filter(x=>(!st||x.status===st)&&(!ag||x.agency===ag)&&Object.values(x).join(" ").toLowerCase().includes(q));
+ document.getElementById("rows").innerHTML=filtered.map(x=>`<tr><td><b>${esc(x.agency)}</b><br>${esc(x.role)}</td><td>${esc(x.qualification)}</td><td>${esc(x.quota||"—")}</td><td>${esc(x.location||"—")}</td><td>${tag(x.status)}</td><td>${x.source?`<a href="${esc(x.source)}" target="_blank" rel="noopener">Buka sumber</a><br>`:""}<span class="muted">${esc(x.notes||"")}</span></td></tr>`).join("")||'<tr><td colspan="6">Tidak ada data yang cocok dengan filter.</td></tr>';
+ document.getElementById("matchCount").textContent=data.filter(x=>x.status==="Cocok").length;
+ document.getElementById("reviewCount").textContent=data.filter(x=>x.status==="Perlu konfirmasi").length;
+ document.getElementById("agencyList").innerHTML=agencies.map((a,i)=>`<div class="rule"><b>${i+1}. ${esc(a)}</b><div class="muted">${data.some(x=>x.agency===a)?"Sudah ada catatan awal — perlu verifikasi":"Belum diperiksa secara lengkap"}</div></div>`).join("");
+}
+function setupOptions(){let sel=document.getElementById("agency"), dl=document.getElementById("agencyOptions");agencies.forEach(a=>{sel.add(new Option(a,a));dl.insertAdjacentHTML("beforeend",`<option value="${esc(a)}">`)})}
+document.getElementById("addForm").addEventListener("submit",e=>{e.preventDefault();let x=Object.fromEntries(new FormData(e.target));data.push(x);save();e.target.reset();render();alert("Entri tersimpan pada browser ini.");});
+function resetData(){if(confirm("Hapus semua perubahan lokal dan kembali ke data awal?")){data=initial;save();render();}}
+function exportCSV(){let cols=["agency","role","qualification","quota","location","status","source","notes"];let lines=[cols.join(","),...data.map(x=>cols.map(k=>'"'+String(x[k]||"").replace(/"/g,'""')+'"').join(","))];let b=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="CPNS_Opportunity_Tracker_2026.csv";a.click();URL.revokeObjectURL(a.href);}
+setupOptions();render();
+</script></body></html>
