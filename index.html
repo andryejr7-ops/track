@@ -47,7 +47,7 @@ const initial=[
 {agency:"Kementerian Koperasi",role:"Auditor Ahli Pertama – Inspektorat",qualification:"D-IV AKUNTANSI tercantum secara eksplisit dalam Lampiran I; memenuhi kriteria D-IV Akuntansi umum.",quota:"9 formasi",chance:"Menengah",verified:"Terverifikasi dari pengumuman resmi Kemenkop Nomor 12/Pum/SM.KOP/2026, Lampiran I",comparison:"Kuota 9: lebih besar daripada Analis Anggaran BPKP (5), tetapi lebih kecil daripada Analis Keuangan BPKP (41) dan Auditor BPKP (1.050). Pekerjaan audit internal relevan dengan latar belakang akuntansi.",source:"https://berkas.kop.go.id/Pengumuman_Seleksi_CalonPNS_2026.pdf"},
 {agency:"Badan Pengawasan Keuangan dan Pembangunan (BPKP)",role:"Analis Anggaran Ahli Pertama",qualification:"D-IV Akuntansi tercantum eksplisit dalam daftar kualifikasi.",quota:"5 formasi",chance:"Menengah",verified:"Terverifikasi dari Lampiran I BPKP TA 2026",comparison:"Kesesuaian bidang kuat karena tugas terkait penganggaran dan pengawasan implementasi anggaran, tetapi kuota lebih kecil daripada tiga formasi lainnya.",source:"https://cdn.drillo.id/blog-file/141c6bac-e63c-428c-a3fb-87cda56a324b/lampiran-jabatan-cpns-bpkp-2026.pdf"}
 ];
-const key="cpnsTracker2026Ranked";
+const key="cpnsTracker2026Ranked_v2";
 let data=JSON.parse(localStorage.getItem(key)||"null")||initial;
 const score={"Tinggi":3,"Menengah":2,"Rendah":1,"Belum dinilai":0};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
